@@ -1,0 +1,70 @@
+.layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 32px);
+  box-sizing: border-box;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.formWrap {
+  width: 100%;
+  max-width: min(520px, 100%);
+  box-sizing: border-box;
+}
+
+.brand {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.brandTitle {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 5vw, 26px);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.brandSub {
+  margin: 0;
+  font-size: clamp(12px, 2.8vw, 13px);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.brandHint {
+  margin: 10px 0 0;
+  font-size: clamp(12px, 2.5vw, 13px);
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.formCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: clamp(24px, 5vw, 32px) clamp(20px, 4vw, 28px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.submitBtn {
+  height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  background: linear-gradient(135deg, #e91e8c 0%, #c2186e 100%) !important;
+  box-shadow: 0 4px 14px rgba(194, 24, 110, 0.35);
+}
+
+.submitBtn:hover {
+  background: linear-gradient(135deg, #f06292 0%, #d81b60 100%) !important;
+}

@@ -1,0 +1,82 @@
+{
+  "hash": "cc88cf28",
+  "configHash": "d938cef5",
+  "lockfileHash": "9056cd18",
+  "browserHash": "5931971f",
+  "optimized": {
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/.pnpm/react@18.3.1/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "0389fc4a",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "1db0e361",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "68c0ce98",
+      "needsInterop": true
+    },
+    "@tanstack/react-query": {
+      "src": "../../node_modules/.pnpm/@tanstack+react-query@5.90.21_react@18.3.1/node_modules/@tanstack/react-query/build/modern/index.js",
+      "file": "@tanstack_react-query.js",
+      "fileHash": "ad1f8c18",
+      "needsInterop": false
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/.pnpm/react-router-dom@7.13.1_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "ffd0100b",
+      "needsInterop": false
+    },
+    "antd": {
+      "src": "../../node_modules/.pnpm/antd@6.3.2_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/antd/es/index.js",
+      "file": "antd.js",
+      "fileHash": "c835c6c6",
+      "needsInterop": false
+    },
+    "antd/locale/zh_CN": {
+      "src": "../../node_modules/.pnpm/antd@6.3.2_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/antd/locale/zh_CN.js",
+      "file": "antd_locale_zh_CN.js",
+      "fileHash": "54b17121",
+      "needsInterop": true
+    },
+    "@ant-design/icons": {
+      "src": "../../node_modules/.pnpm/@ant-design+icons@6.1.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@ant-design/icons/es/index.js",
+      "file": "@ant-design_icons.js",
+      "fileHash": "f4c9f9ff",
+      "needsInterop": false
+    },
+    "dayjs": {
+      "src": "../../node_modules/.pnpm/dayjs@1.11.20/node_modules/dayjs/dayjs.min.js",
+      "file": "dayjs.js",
+      "fileHash": "4a58cf52",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-RXZ25KB2": {
+      "file": "chunk-RXZ25KB2.js"
+    },
+    "chunk-ZWCKX2GA": {
+      "file": "chunk-ZWCKX2GA.js"
+    },
+    "chunk-JIVNBWI2": {
+      "file": "chunk-JIVNBWI2.js"
+    },
+    "chunk-TSZ5AWS5": {
+      "file": "chunk-TSZ5AWS5.js"
+    },
+    "chunk-NC6HDVPK": {
+      "file": "chunk-NC6HDVPK.js"
+    },
+    "chunk-QWN5BXRD": {
+      "file": "chunk-QWN5BXRD.js"
+    }
+  }
+}

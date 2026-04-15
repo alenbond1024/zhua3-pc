@@ -1,0 +1,63 @@
+---
+description: Project Development Guidelines
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# zhua3-pc Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2026-03-22
+
+## Active Technologies
+- TypeScript 5.x, React 18 + Vite 5, React, React DOM, Ant Design (antd), TanStack Query, react-router-dom, dayjs（与 001 一致，见 research.md） (002-orders-calendar-view)
+- 无本地持久化；仅调用远端 Admin API (002-orders-calendar-view)
+- TypeScript 5.x + React 18, Vite 5, Ant Design, TanStack Query, react-router-dom (Hash), dayjs (004-admin-campus-calendar)
+- 无本地业务持久化；可选 `sessionStorage` 恢复园区列表/日历筛选状态（key 建议 `campus-list-state`，与 constitution 一致） (004-admin-campus-calendar)
+- TypeScript 5.x + React 18, Vite 5, Ant Design 6, TanStack Query, react-router-dom (Hash), dayjs (005-mobile-admin-parity)
+- 无本地业务持久化；列表筛选可按模块使用 `sessionStorage`（`{module}-list-state`），与 constitution 一致 (005-mobile-admin-parity)
+
+- TypeScript 5.x, React 18 + Vite 5, React, React DOM（现有）；路由、UI 库、HTTP 客户端见 research.md (001-pc-admin-backend)
+
+## Project Structure
+
+```text
+src/
+tests/
+```
+
+## Commands
+
+npm test && npm run lint
+
+## Code Style
+
+TypeScript 5.x, React 18: Follow standard conventions
+
+## Recent Changes
+- 005-mobile-admin-parity: Added TypeScript 5.x + React 18, Vite 5, Ant Design 6, TanStack Query, react-router-dom (Hash), dayjs
+- 004-admin-campus-calendar: Added TypeScript 5.x + React 18, Vite 5, Ant Design, TanStack Query, react-router-dom (Hash), dayjs
+- 002-orders-calendar-view: Added TypeScript 5.x, React 18 + Vite 5, React, React DOM, Ant Design (antd), TanStack Query, react-router-dom, dayjs（与 001 一致，见 research.md）
+
+
+<!-- MANUAL ADDITIONS START -->
+## Mobile Responsive Paradigm (003-mobile-orders-ui)
+
+Breakpoint: **< 768px = mobile**, detected via `useIsMobile` hook (`src/hooks/useIsMobile.ts`).
+
+| Concern | Desktop | Mobile |
+|---------|---------|--------|
+| Nav | Fixed Sider (220px) | Top bar + left Drawer |
+| Filter | `FilterBar` inline Card | `FilterBar` auto-switches to bottom Drawer |
+| Date range | `DatePicker.RangePicker` | `ResponsiveDateRangePicker` → two stacked `DatePicker` (single-month panel, no overflow) |
+| List | `ListPageShell` Table | `ListPageShell` + `renderMobileCard` → `MobileCardList` |
+| Detail descriptions | `DescriptionBlock` column=N | Auto-responsive `{xs:1, sm:1, md:N}` |
+| Edit Drawer | width=480 | width="100%" |
+| Modal | default width | width="90%" |
+
+**Reusable components**: `useIsMobile`, `MobileCardList`, `FilterBar` (drawer mode), `DescriptionBlock` (responsive column), `ListPageShell` (renderMobileCard prop).
+
+**Minimum steps to add mobile to a new page**:
+1. Add `renderMobileCard` prop to `ListPageShell` call (define card content + action buttons).
+2. `FilterBar` and `DescriptionBlock` work automatically — no extra changes needed.
+3. If the page has Drawer/Modal: import `useIsMobile` and set `width={isMobile ? '100%' : 480}` / `width={isMobile ? '90%' : 520}`.
+<!-- MANUAL ADDITIONS END -->
