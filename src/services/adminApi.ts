@@ -235,6 +235,10 @@ export const spuApi = {
       role?: string;
     }>;
     validity_days?: number;
+    /** 预约规则类型：CONTINUOUS 连续使用；COUNT 或空 = 单次按次 */
+    rule_type?: 'CONTINUOUS' | 'COUNT' | '' | null;
+    /** rule_type=CONTINUOUS 时的连续天数 */
+    duration?: number | null;
   }) =>
     post<{ ok: boolean; msg?: string; spu: unknown; enums?: Record<string, unknown> }>(
       'admin-spu/editSpu',
@@ -257,6 +261,10 @@ export const spuApi = {
       role?: string;
     }>;
     validity_days?: number;
+    /** 预约规则类型：CONTINUOUS 连续使用；COUNT 或空 = 单次按次 */
+    rule_type?: 'CONTINUOUS' | 'COUNT' | '' | null;
+    /** rule_type=CONTINUOUS 时的连续天数 */
+    duration?: number;
   }) =>
     post<{ ok: boolean; spu_id?: string; spu?: unknown; enums?: Record<string, unknown> }>(
       'admin-spu/createSpu',

@@ -18,8 +18,14 @@ export interface FilterBarProps {
   loading?: boolean;
   /** 是否自动 trim 字符串输入（默认开启） */
   normalizeStringValues?: boolean;
-  /** 放在重置按钮右侧的扩展操作 */
+  /** 放在重置按钮右侧的扩展操作（桌面端在筛选卡片内；移动端在「筛选」抽屉 footer 内） */
   extraActions?: React.ReactNode;
+  /**
+   * 仅在移动端生效：渲染在「筛选」按钮同一行（外层、不在抽屉内）的操作。
+   * 用于需要老师/用户一眼就能看到并点击的按钮（如「入园打卡」）。
+   * 桌面端会被忽略（桌面端请使用 extraActions）。
+   */
+  mobileInlineActions?: React.ReactNode;
 }
 
 function normalizeValues(values: Record<string, unknown>): Record<string, unknown> {
@@ -45,6 +51,7 @@ export function FilterBar({
   loading = false,
   normalizeStringValues = true,
   extraActions,
+  mobileInlineActions,
 }: FilterBarProps) {
   const [form] = Form.useForm();
   const isMobile = useIsMobile();
@@ -82,7 +89,17 @@ export function FilterBar({
   if (isMobile) {
     return (
       <>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 4 }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            gap: 8,
+            marginBottom: 4,
+            flexWrap: 'wrap',
+          }}
+        >
+          {mobileInlineActions}
           <Button
             icon={<FilterOutlined />}
             onClick={() => setDrawerOpen(true)}
@@ -103,7 +120,8 @@ export function FilterBar({
           footer={
             <Space style={{ width: '100%', justifyContent: 'flex-end' }}>
               <Button onClick={handleMobileReset}>重置</Button>
-              {extraActions}
+              {/* 若已提供 mobileInlineActions，移动端外层已展示操作，抽屉内不再重复 */}
+              {mobileInlineActions == null && extraActions}
               <Button type="primary" loading={loading} onClick={handleMobileSearch}>
                 查询
               </Button>

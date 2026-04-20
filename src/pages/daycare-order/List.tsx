@@ -491,7 +491,20 @@ export default function DaycareOrderList() {
             setSearchTrigger((t) => t + 1);
           }}
           extraActions={(
-            <Button type="primary" style={{ background: '#fa8c16', borderColor: '#fa8c16' }} onClick={() => setCheckinOpen(true)}>
+            <Button
+              type="primary"
+              style={{ background: '#fa8c16', borderColor: '#fa8c16' }}
+              onClick={() => setCheckinOpen(true)}
+            >
+              入园打卡
+            </Button>
+          )}
+          mobileInlineActions={(
+            <Button
+              type="primary"
+              style={{ background: '#fa8c16', borderColor: '#fa8c16' }}
+              onClick={() => setCheckinOpen(true)}
+            >
               入园打卡
             </Button>
           )}

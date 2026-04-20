@@ -17,6 +17,12 @@ const STATUS_OPTIONS = [
   { value: 0 as const, label: '下架' },
 ];
 
+// 预约规则类型：CONTINUOUS 连续使用（需连续天数 duration）；COUNT 单次按次（SPU 不写 rule_type）
+const RULE_TYPE_OPTIONS = [
+  { value: 'COUNT' as const, label: '单次' },
+  { value: 'CONTINUOUS' as const, label: '连续使用' },
+];
+
 interface EditSpuDrawerProps {
   open: boolean;
   spuId: string | null;
@@ -76,6 +82,8 @@ export function EditSpuDrawer({ open, spuId, onClose, onSuccess }: EditSpuDrawer
     status: 0 | 1;
     weight_range_min?: number | null;
     weight_range_max?: number | null;
+    rule_type: 'CONTINUOUS' | 'COUNT';
+    duration?: number | null;
   }>();
   const isMobile = useIsMobile();
   const queryClient = useQueryClient();
@@ -133,6 +141,13 @@ export function EditSpuDrawer({ open, spuId, onClose, onSuccess }: EditSpuDrawer
       }
     }
 
+    const rawRuleType = typeof spu.rule_type === 'string' ? spu.rule_type.trim().toUpperCase() : '';
+    const ruleType: 'CONTINUOUS' | 'COUNT' =
+      rawRuleType === 'CONTINUOUS' || rawRuleType === 'CONSECUTIVE' ? 'CONTINUOUS' : 'COUNT';
+    const durationRaw = spu.duration;
+    const durationNum = durationRaw != null && durationRaw !== '' ? Number(durationRaw) : NaN;
+    const duration = Number.isFinite(durationNum) && durationNum > 0 ? Math.floor(durationNum) : null;
+
     form.setFieldsValue({
       name: (spu.name != null ? String(spu.name) : '') || '',
       subtitle: spu.subtitle != null ? String(spu.subtitle) : '',
@@ -145,6 +160,8 @@ export function EditSpuDrawer({ open, spuId, onClose, onSuccess }: EditSpuDrawer
       status,
       weight_range_min: weightMin ?? null,
       weight_range_max: weightMax ?? null,
+      rule_type: ruleType,
+      duration: ruleType === 'CONTINUOUS' ? duration : null,
     });
   }, [open, spu, form]);
 
@@ -164,6 +181,8 @@ export function EditSpuDrawer({ open, spuId, onClose, onSuccess }: EditSpuDrawer
       status: 0 | 1;
       weight_range_min?: number | null;
       weight_range_max?: number | null;
+      rule_type: 'CONTINUOUS' | 'COUNT';
+      duration?: number | null;
     }) => {
       const amountFen = Math.round(Number(values.amount_yuan) * 100);
       return spuApi.editSpu({
@@ -192,6 +211,11 @@ export function EditSpuDrawer({ open, spuId, onClose, onSuccess }: EditSpuDrawer
           values.weight_range_max == null
             ? null
             : Number(values.weight_range_max),
+        rule_type: values.rule_type,
+        duration:
+          values.rule_type === 'CONTINUOUS' && values.duration != null
+            ? Number(values.duration)
+            : null,
       });
     },
     onSuccess: () => {
@@ -274,6 +298,30 @@ export function EditSpuDrawer({ open, spuId, onClose, onSuccess }: EditSpuDrawer
           </Form.Item>
           <Form.Item name="purchase_rule_type" label="购买规则类型" rules={[{ required: true }]}>
             <Select options={PURCHASE_RULE_OPTIONS} />
+          </Form.Item>
+          <Form.Item name="rule_type" label="预约规则" rules={[{ required: true }]}>
+            <Select options={RULE_TYPE_OPTIONS} />
+          </Form.Item>
+          <Form.Item noStyle shouldUpdate={(p, c) => p.rule_type !== c.rule_type}>
+            {({ getFieldValue }) =>
+              getFieldValue('rule_type') === 'CONTINUOUS' ? (
+                <Form.Item
+                  name="duration"
+                  label="连续天数"
+                  rules={[
+                    { required: true, message: '请输入连续天数' },
+                    {
+                      validator: (_, v) =>
+                        Number.isInteger(Number(v)) && Number(v) > 0
+                          ? Promise.resolve()
+                          : Promise.reject(new Error('连续天数须为正整数')),
+                    },
+                  ]}
+                >
+                  <InputNumber min={1} precision={0} style={{ width: '100%' }} placeholder="例如 3" />
+                </Form.Item>
+              ) : null
+            }
           </Form.Item>
           <Form.Item name="status" label="上下架" rules={[{ required: true }]}>
             <Select options={STATUS_OPTIONS} />

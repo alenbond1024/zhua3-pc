@@ -17,6 +17,12 @@ const STATUS_OPTIONS = [
   { value: 0 as const, label: '下架' },
 ];
 
+// 预约规则类型：CONTINUOUS 连续使用（需连续天数 duration）；COUNT 单次按次（SPU 上不写该字段）
+const RULE_TYPE_OPTIONS = [
+  { value: 'COUNT' as const, label: '单次' },
+  { value: 'CONTINUOUS' as const, label: '连续使用' },
+];
+
 interface CreateSpuDrawerProps {
   open: boolean;
   onClose: () => void;
@@ -35,6 +41,8 @@ export function CreateSpuDrawer({ open, onClose, onSuccess }: CreateSpuDrawerPro
     status: 0 | 1;
     weight_range_min?: number | null;
     weight_range_max?: number | null;
+    rule_type: 'CONTINUOUS' | 'COUNT';
+    duration?: number | null;
   }>();
   const isMobile = useIsMobile();
   const queryClient = useQueryClient();
@@ -59,6 +67,8 @@ export function CreateSpuDrawer({ open, onClose, onSuccess }: CreateSpuDrawerPro
         validity_days: 30,
         purchase_rule_type: 'PUBLIC',
         status: 1,
+        rule_type: 'COUNT',
+        duration: null,
       });
     }
   }, [open, form]);
@@ -75,6 +85,8 @@ export function CreateSpuDrawer({ open, onClose, onSuccess }: CreateSpuDrawerPro
       status: 0 | 1;
       weight_range_min?: number | null;
       weight_range_max?: number | null;
+      rule_type: 'CONTINUOUS' | 'COUNT';
+      duration?: number | null;
     }) => {
       const amountFen = Math.round(Number(values.amount_yuan) * 100);
       const payload: Parameters<typeof spuApi.createSpu>[0] = {
@@ -99,6 +111,10 @@ export function CreateSpuDrawer({ open, onClose, onSuccess }: CreateSpuDrawerPro
       }
       if (wmax != null && Number.isFinite(Number(wmax))) {
         payload.weight_range_max = Number(wmax);
+      }
+      if (values.rule_type === 'CONTINUOUS') {
+        payload.rule_type = 'CONTINUOUS';
+        payload.duration = Number(values.duration);
       }
       return spuApi.createSpu(payload);
     },
@@ -141,6 +157,8 @@ export function CreateSpuDrawer({ open, onClose, onSuccess }: CreateSpuDrawerPro
           validity_days: 30,
           purchase_rule_type: 'PUBLIC',
           status: 1,
+          rule_type: 'COUNT',
+          duration: null,
         }}
       >
         <Form.Item name="name" label="名称" rules={[{ required: true, message: '请输入名称' }]}>
@@ -187,6 +205,30 @@ export function CreateSpuDrawer({ open, onClose, onSuccess }: CreateSpuDrawerPro
         </Form.Item>
         <Form.Item name="purchase_rule_type" label="购买规则类型" rules={[{ required: true }]}>
           <Select options={PURCHASE_RULE_OPTIONS} />
+        </Form.Item>
+        <Form.Item name="rule_type" label="预约规则" rules={[{ required: true }]}>
+          <Select options={RULE_TYPE_OPTIONS} />
+        </Form.Item>
+        <Form.Item noStyle shouldUpdate={(p, c) => p.rule_type !== c.rule_type}>
+          {({ getFieldValue }) =>
+            getFieldValue('rule_type') === 'CONTINUOUS' ? (
+              <Form.Item
+                name="duration"
+                label="连续天数"
+                rules={[
+                  { required: true, message: '请输入连续天数' },
+                  {
+                    validator: (_, v) =>
+                      Number.isInteger(Number(v)) && Number(v) > 0
+                        ? Promise.resolve()
+                        : Promise.reject(new Error('连续天数须为正整数')),
+                  },
+                ]}
+              >
+                <InputNumber min={1} precision={0} style={{ width: '100%' }} placeholder="例如 3" />
+              </Form.Item>
+            ) : null
+          }
         </Form.Item>
         <Form.Item name="status" label="上下架" rules={[{ required: true }]}>
           <Select options={STATUS_OPTIONS} />
